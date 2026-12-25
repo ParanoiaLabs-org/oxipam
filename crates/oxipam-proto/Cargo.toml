@@ -1,0 +1,13 @@
+[package]
+name = "oxipam-proto"
+description = "PAM constants, validated names, secrets and the oxipam wire format"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+zeroize = "1"
+
+[lints]
+workspace = true

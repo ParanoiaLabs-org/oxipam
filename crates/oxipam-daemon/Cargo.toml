@@ -1,0 +1,26 @@
+[package]
+name = "oxipam-daemon"
+description = "oxipamd: the privileged daemon that runs PAM stacks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "oxipam_daemon"
+path = "src/lib.rs"
+
+[[bin]]
+name = "oxipamd"
+path = "src/main.rs"
+
+[dependencies]
+oxipam-proto = { path = "../oxipam-proto" }
+oxipam-core = { path = "../oxipam-core" }
+rustix = { version = "1", features = ["net", "rand", "fs", "process"] }
+
+[dev-dependencies]
+oxipam-client = { path = "../oxipam-client" }
+
+[lints]
+workspace = true

@@ -1,0 +1,22 @@
+[package]
+name = "oxipam-shim"
+description = "libpam.so.0 with the Linux-PAM C ABI, forwarding to the oxipam daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+# Built as a static archive and linked into libpam.so.0 by
+# scripts/link-shim.sh with Linux-PAM's own version script, because rustc's
+# cdylib output cannot carry versioned symbols.
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+oxipam-proto = { path = "../oxipam-proto" }
+oxipam-client = { path = "../oxipam-client" }
+libc = "0.2"
+zeroize = "1"
+
+[lints]
+workspace = true

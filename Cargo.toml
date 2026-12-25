@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/oxipam-proto",
+    "crates/oxipam-core",
+    "crates/oxipam-client",
+    "crates/oxipam-daemon",
+    "crates/oxipam-shim",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "LGPL-2.1-or-later"
+publish = false
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "allow"
+
+[profile.release]
+panic = "unwind"
+lto = "thin"
+codegen-units = 4

@@ -1,0 +1,9 @@
+name = "oxipam"
+defaultTargets = ["Oxipam", "oxipam-model"]
+
+[[lean_lib]]
+name = "Oxipam"
+
+[[lean_exe]]
+name = "oxipam-model"
+root = "Main"

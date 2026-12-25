@@ -1,0 +1,8 @@
+/target
+/lean/.lake
+/result
+/result-*
+*.o
+/tests/out
+lean/.lake/
+__pycache__/
